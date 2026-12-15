@@ -112,7 +112,7 @@ const SITES = [
 
 /* ---------- Translations ---------- */
 const AR = {
-  "nav.work": "أعمالي", "nav.branding": "الهويات", "nav.web": "المواقع", "nav.about": "عني", "nav.contact": "تواصل",
+  "nav.work": "شغلي", "nav.branding": "الهويات", "nav.web": "المواقع", "nav.about": "عني", "nav.contact": "تواصل",
   "hero.status": "متاحة للعمل الحر والدوام الكامل",
   "hero.l1": "خلّي تصميمك", "hero.l2": "يتكلم.",
   "hero.name": "فيرونيا منير",
@@ -121,11 +121,11 @@ const AR = {
   "hero.cta1": "شوف أعمالي", "hero.cta2": "تحميل السي في", "hero.cta3": "تواصل معي",
   "work.more": "تصفح كل الأعمال", "work.less": "إخفاء الأرشيف",
   "stats.years": "سنين خبرة", "stats.designs": "تصميم نفّذته", "stats.brands": "هويات بصرية", "stats.sites": "مواقع بنيتها وبديرها",
-  "work.title": "أعمال مختارة", "work.sub": "كمّل نزول — الشغل بيتحرك معاك. اضغط على أي تصميم عشان تشوفه بحجم كامل.",
+  "work.title": "شغلي",
   "work.end": "لسه في أكتر…", "work.endBtn": "تصفح كل الأعمال ↓",
   "f.all": "الكل", "f.social": "سوشيال ميديا", "f.ads": "إعلانات خارجية",
   "cases.title": "هويات بصرية", "cases.sub": "تصميم الشعار وإزاي العلامة بتعيش على التغليف والمنتجات والأماكن.",
-  "web.title": "المواقع", "web.sub": "مواقع صممتها وبنيتها — من إعادة بناء كاملة بالكود، لمواقع ووردبريس وإليمنتور مع HTML وCSS وJavaScript. عدّي بالماوس على أي موقع عشان يتحرك.",
+  "web.title": "المواقع", "web.sub": "مواقع صممتها وبنيتها — من إعادة بناء كاملة بالكود، لمواقع ووردبريس وإليمنتور مع HTML وCSS وJavaScript.",
   "about.title": "عني وخبراتي",
   "about.p1": "مصممة جرافيك بخبرة سنتين في التصميم الرقمي، الهوية البصرية، السوشيال ميديا، فيديوهات الذكاء الاصطناعي وتصميم المواقع.",
   "about.p2": "حاليًا بدير الهوية البصرية لعلامتين في مجالين مختلفين — من محتوى السوشيال اليومي والمواد التسويقية لحد بناء مواقعهم.",
@@ -183,20 +183,6 @@ function applyLang() {
   requestAnimationFrame(measureHS);
 }
 
-/* ---------- Moving showreel ---------- */
-function renderReel() {
-  const pick = (arr) => arr.map((w) => `<div class="reel-item" data-src="${w.src}"><img src="${w.src}" alt="" loading="lazy"></div>`).join("");
-  const half = Math.ceil(WORK.length / 2);
-  const a = WORK.slice(0, half), b = WORK.slice(half);
-  /* each row is duplicated so the loop is seamless */
-  document.getElementById("reelA").innerHTML = pick(a) + pick(a);
-  document.getElementById("reelB").innerHTML = pick(b) + pick(b);
-  document.querySelectorAll(".reel-item").forEach((el) => el.addEventListener("click", () => {
-    const list = WORK.map((w) => ({ src: w.src, cap: t("tag." + w.tag) }));
-    openLightbox(list, Math.max(0, WORK.findIndex((w) => w.src === el.dataset.src)));
-  }));
-}
-
 /* ---------- Selected work: horizontal scroll ---------- */
 const hs = document.getElementById("work");
 const hsTrack = document.getElementById("hsTrack");
@@ -208,7 +194,6 @@ const isDesktopHS = () => innerWidth > 900 && !reduceMotion;
 function renderTrack() {
   hsTrack.innerHTML = featured.map((w, i) => `
     <figure class="hs-card" data-i="${i}">
-      <span class="num">${String(i + 1).padStart(2, "0")}</span>
       <div class="frame"><img src="${w.src}" alt="${w.cat === "ads" ? "Outdoor advertising design" : "Social media design"}" loading="lazy"></div>
       <figcaption class="label"><em>${t("tag." + w.tag)}</em><i>↗</i></figcaption>
     </figure>`).join("") + `
@@ -377,40 +362,18 @@ function renderSites() {
   box.querySelectorAll(".screen").forEach(loadScreen);
 }
 
-/* Screenshot if present, otherwise a live (scaled) preview; both scroll down on hover */
+/* Each website shows a short screen recording: assets/web/<slug>.mp4 (poster: assets/web/<slug>.jpg) */
 function loadScreen(screen) {
-  const img = new Image();
-  img.alt = screen.getAttribute("aria-label") + " website";
-  img.onload = () => {
-    screen.querySelector(".ph")?.remove(); screen.prepend(img);
-    const card = screen.closest(".web-card");
-    card.addEventListener("mouseenter", () => { img.style.transform = `translateY(${-(img.offsetHeight - screen.clientHeight)}px)`; });
-    card.addEventListener("mouseleave", () => { img.style.transform = ""; });
-  };
-  img.onerror = () => {
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const f = document.createElement("iframe");
-      f.src = screen.dataset.url; f.loading = "lazy"; f.tabIndex = -1;
-      f.title = screen.getAttribute("aria-label") + " preview";
-      f.setAttribute("aria-hidden", "true");
-      screen.appendChild(f);
-      scaleFrame(screen);
-      const card = screen.closest(".web-card");
-      card.addEventListener("mouseenter", () => scaleFrame(screen, true));
-      card.addEventListener("mouseleave", () => scaleFrame(screen, false));
-    }, { rootMargin: "300px" });
-    io.observe(screen);
-  };
-  img.src = `assets/web/${screen.dataset.slug}.jpg`;
-}
-function scaleFrame(screen, down = false) {
-  const f = screen.querySelector("iframe");
-  if (!f) return;
-  const s = screen.clientWidth / 1440;
-  const maxY = 2700 - screen.clientHeight / s;
-  f.style.transform = `scale(${s}) translateY(${down ? -maxY : 0}px)`;
+  const slug = screen.dataset.slug;
+  const v = document.createElement("video");
+  Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "metadata", poster: `assets/web/${slug}.jpg` });
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+  v.src = `assets/web/${slug}.mp4`;
+  v.oncanplay = () => screen.querySelector(".ph")?.remove();
+  v.onerror = () => v.remove();
+  screen.prepend(v);
+  /* play only while on screen */
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.2 }).observe(screen);
 }
 
 /* ---------- Lightbox ---------- */
@@ -494,19 +457,13 @@ document.querySelectorAll(".magnetic").forEach((b) => {
 /* ---------- Scroll: progress bar, nav, showreel speed, active link ---------- */
 const nav = document.querySelector(".nav");
 const progress = document.getElementById("progress");
-const reelRows = document.querySelectorAll(".reel-row");
 const navLinks = [...document.querySelectorAll(".nav-links a")];
 const spySections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-let lastY = scrollY, skew = 0;
 
 function onScroll() {
   const y = scrollY;
   nav.classList.toggle("scrolled", y > 10);
   progress.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
-  /* the strips lean with scroll speed */
-  const v = y - lastY; lastY = y;
-  skew += (Math.max(-12, Math.min(12, v * 0.25)) - skew) * 0.3;
-  document.querySelectorAll(".reel-item").forEach((i) => i.style.setProperty("--skew", `${-skew}deg`));
   updateHS();
   let current = null;
   spySections.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s; });
@@ -514,9 +471,7 @@ function onScroll() {
 }
 let ticking = false;
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
-/* let the skew relax when scrolling stops */
-setInterval(() => { if (Math.abs(skew) > 0.05) { skew *= 0.7; document.querySelectorAll(".reel-item").forEach((i) => i.style.setProperty("--skew", `${-skew}deg`)); } }, 60);
-addEventListener("resize", () => { measureHS(); updateHS(); document.querySelectorAll(".screen").forEach((s) => scaleFrame(s)); });
+addEventListener("resize", () => { measureHS(); updateHS(); });
 
 document.getElementById("burger").onclick = () => nav.classList.toggle("open");
 navLinks.forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
@@ -527,8 +482,13 @@ document.getElementById("langBtn").onclick = () => {
 };
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* ---------- Image protection ---------- */
+/* No right-click "save image", no dragging images out, no long-press save on phones. */
+document.addEventListener("contextmenu", (e) => { if (e.target.closest("img, video, .hs-card, .item, .g, .lightbox, .screen")) e.preventDefault(); });
+document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG" || e.target.tagName === "VIDEO") e.preventDefault(); });
+document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && ["s", "u"].includes(e.key.toLowerCase())) e.preventDefault(); });
+
 /* ---------- Init ---------- */
-renderReel();
 renderGrid();
 if (saved === "ar") lang = "ar";
 applyLang();

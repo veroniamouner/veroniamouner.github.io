@@ -1,11 +1,11 @@
-/* ===== Veronia Mouner — Portfolio ===== */
+/* ===== Veronia Mouner — Portfolio (v7) ===== */
 
 /* ---------- Content (edit here to add or change work) ---------- */
-/* The first 9 (FEATURED) show on load; the rest appear with "Show all work". */
-const FEATURED = ["social-03", "egystone-02", "ads-4", "social-11", "egystone-09", "social-14", "ads-1", "egystone-03", "social-20"];
+/* FEATURED = the designs in the horizontal "Selected Work" scroll (in this order). */
+const FEATURED = ["social-03", "egystone-11", "egystone-02", "ads-4", "social-11", "egystone-09", "social-14", "ads-1", "egystone-03", "social-20"];
 const ALL_WORK = [
   ...Array.from({ length: 21 }, (_, i) => ({ id: `social-${String(i + 1).padStart(2, "0")}`, cat: "social" })),
-  ...Array.from({ length: 9 }, (_, i) => ({ id: `egystone-${String(i + 1).padStart(2, "0")}`, cat: "social", tag: "egystone" })),
+  ...Array.from({ length: 12 }, (_, i) => ({ id: `egystone-${String(i + 1).padStart(2, "0")}`, cat: "social", tag: "egystone" })),
   ...Array.from({ length: 6 }, (_, i) => ({ id: `ads-${i + 1}`, cat: "ads" })),
 ].map((w) => ({ ...w, tag: w.tag || w.cat, src: `assets/work/${w.id}.jpg`, featured: FEATURED.includes(w.id) }));
 const WORK = [
@@ -55,7 +55,8 @@ const CASES = [
   },
 ];
 
-/* To show a screenshot instead of the live preview, save it as assets/web/<slug>.jpg */
+/* To show a screenshot instead of the live preview, save it as assets/web/<slug>.jpg
+   (a tall full-page screenshot looks best — it scrolls on hover). */
 const SITES = [
   {
     slug: "catalog-now",
@@ -94,17 +95,18 @@ const SITES = [
     slug: "egystone",
     name: "Egy Stone",
     url: "https://egystone.com",
-    brand: "#3f8f4a",
-    cat: { en: "Corporate website · Redesign", ar: "موقع شركة · إعادة تصميم" },
+    brand: "#8ba04f",
+    badge: { en: "Built from scratch", ar: "مبني من الصفر" },
+    cat: { en: "Corporate website · Built from scratch", ar: "موقع شركة · بنيته من الصفر" },
     text: {
-      en: "The website of a Corian and Compact HPL supplier. I manage and customize it on WordPress & Elementor.",
-      ar: "موقع شركة توريد كوريان وكومباكت. بديره وبطوّره على ووردبريس وإليمنتور.",
+      en: "I built the Egy Stone website from the ground up — not just edits. I replaced the old page-builder site with a lighter, hand-coded one: every page designed and written by me, while keeping the brand's identity and its online shop.",
+      ar: "بنيت موقع إيجي ستون من أوله — مش مجرد تعديلات. استبدلت الموقع القديم المعمول بالبيلدر بموقع أخف مكتوب بالكود بإيدي: كل صفحة صممتها وكتبتها بنفسي، مع الحفاظ على هوية البراند والمتجر الإلكتروني.",
     },
     points: {
-      en: ["Improved visual structure, content presentation and usability", "New sections, image areas and content blocks", "Stock availability and color-swatch pages"],
-      ar: ["تحسين البنية البصرية وعرض المحتوى وسهولة الاستخدام", "أقسام جديدة ومساحات صور وبلوكات محتوى", "صفحات المخزون المتاح وعينات الألوان"],
+      en: ["Full rebuild from scratch in hand-written HTML, CSS & JavaScript", "Bilingual — English & Arabic, with the WooCommerce shop", "Stock availability and color-swatch pages, faster and lighter on mobile"],
+      ar: ["إعادة بناء كاملة من الصفر بكود HTML وCSS وJavaScript مكتوب بإيدي", "موقع بلغتين — إنجليزي وعربي، مع متجر ووكومرس", "صفحات المخزون المتاح وعينات الألوان، وأسرع وأخف على الموبايل"],
     },
-    stack: ["WordPress", "Elementor", "CSS"],
+    stack: ["WordPress", "HTML", "CSS", "JavaScript", "WooCommerce"],
   },
 ];
 
@@ -112,20 +114,21 @@ const SITES = [
 const AR = {
   "nav.work": "أعمالي", "nav.branding": "الهويات", "nav.web": "المواقع", "nav.about": "عني", "nav.contact": "تواصل",
   "hero.status": "متاحة للعمل الحر والدوام الكامل",
-  "hero.hi": "أهلًا، أنا",
+  "hero.l1": "خلّي تصميمك", "hero.l2": "يتكلم.",
   "hero.name": "فيرونيا منير",
   "hero.role": "مصممة جرافيك · سوشيال ميديا · تصميم مواقع",
-  "hero.lead": "بصمم تصميمات بتشتغل فعلًا — من بوستات السوشيال ميديا، للهويات البصرية ومواقع الووردبريس.",
+  "hero.lead": "بصمم تصميمات بتشتغل فعلًا — من بوستات السوشيال ميديا، للهويات البصرية، لمواقع ببنيها من الصفر.",
   "hero.cta1": "شوف أعمالي", "hero.cta2": "تحميل السي في", "hero.cta3": "تواصل معي",
-  "work.more": "عرض كل الأعمال", "work.less": "عرض أقل",
-  "stats.years": "سنين خبرة", "stats.designs": "تصميم نفّذته", "stats.brands": "هويات بصرية", "stats.sites": "مواقع صممتها وبديرها",
-  "work.title": "أعمال مختارة", "work.sub": "حملات سوشيال ميديا وإعلانات خارجية. اضغط على أي صورة عشان تشوفها بحجم كامل.",
+  "work.more": "تصفح كل الأعمال", "work.less": "إخفاء الأرشيف",
+  "stats.years": "سنين خبرة", "stats.designs": "تصميم نفّذته", "stats.brands": "هويات بصرية", "stats.sites": "مواقع بنيتها وبديرها",
+  "work.title": "أعمال مختارة", "work.sub": "كمّل نزول — الشغل بيتحرك معاك. اضغط على أي تصميم عشان تشوفه بحجم كامل.",
+  "work.end": "لسه في أكتر…", "work.endBtn": "تصفح كل الأعمال ↓",
   "f.all": "الكل", "f.social": "سوشيال ميديا", "f.ads": "إعلانات خارجية",
   "cases.title": "هويات بصرية", "cases.sub": "تصميم الشعار وإزاي العلامة بتعيش على التغليف والمنتجات والأماكن.",
-  "web.title": "المواقع", "web.sub": "مواقع ووردبريس وإليمنتور صممتها أو بنيتها أو طوّرتها — مع HTML وCSS وJavaScript لما البيلدر ما يكفيش.",
+  "web.title": "المواقع", "web.sub": "مواقع صممتها وبنيتها — من إعادة بناء كاملة بالكود، لمواقع ووردبريس وإليمنتور مع HTML وCSS وJavaScript. عدّي بالماوس على أي موقع عشان يتحرك.",
   "about.title": "عني وخبراتي",
   "about.p1": "مصممة جرافيك بخبرة سنتين في التصميم الرقمي، الهوية البصرية، السوشيال ميديا، فيديوهات الذكاء الاصطناعي وتصميم المواقع.",
-  "about.p2": "حاليًا بدير الهوية البصرية لعلامتين في مجالين مختلفين — من محتوى السوشيال اليومي للمواد التسويقية والمواقع.",
+  "about.p2": "حاليًا بدير الهوية البصرية لعلامتين في مجالين مختلفين — من محتوى السوشيال اليومي والمواد التسويقية لحد بناء مواقعهم.",
   "about.tools": "الأدوات والمهارات",
   "sk.1": "هوية بصرية", "sk.2": "تصميم سوشيال ميديا", "sk.4": "تصميم مواقع متجاوبة", "sk.5": "مواد تسويقية",
   "exp.1.when": "2025 — حتى الآن",
@@ -133,7 +136,7 @@ const AR = {
   "exp.1.a": "مسؤولة عن التواصل البصري لعلامتين في مجالين مختلفين.",
   "exp.1.b": "تصميم محتوى السوشيال ميديا لفيسبوك وإنستجرام وغيرهم.",
   "exp.1.c": "تصميم المواد التسويقية وعروض المنتجات ومواد الشركة.",
-  "exp.1.d": "إدارة وتطوير مواقع الشركة على ووردبريس وإليمنتور، وقيادة تصميم موقع لعلامة جديدة.",
+  "exp.1.d": "بنيت موقع إيجي ستون من الصفر بالكود، وصممت وبدير مواقع الشركة على ووردبريس وإليمنتور.",
   "exp.2.when": "2024 — 2025",
   "exp.2.title": "مصممة جرافيك ومتخصصة ما قبل الطباعة · Kastour Print",
   "exp.2.a": "تصميم مطبوعات تجارية وللشركات: كروت شخصية، نوت بوك، كتب وبانرات.",
@@ -146,15 +149,20 @@ const AR = {
   "footer.loc": "القاهرة، مصر", "footer.top": "لأعلى ↑",
   "tag.social": "سوشيال ميديا", "tag.egystone": "سوشيال ميديا · إيجي ستون", "tag.ads": "إعلان خارجي · بورتا",
   "nav.videos": "الفيديوهات", "videos.title": "فيديوهات بالذكاء الاصطناعي", "videos.sub": "فيديوهات إعلانية لإيجي ستون، عملتها بأدوات الذكاء الاصطناعي — من الفكرة والمشاهد لحد المونتاج النهائي.",
-  "fb.note": "كل التصميمات والفيديوهات على صفحة إيجي ستون من شغلي.", "fb.btn": "شوف الصفحة على فيسبوك ↗", "sk.6": "فيديوهات بالذكاء الاصطناعي",
+  "sk.6": "فيديوهات بالذكاء الاصطناعي",
   "visit": "زيارة الموقع ↗",
 };
-const EN_TAGS = { "tag.egystone": "Social Media · Egy Stone", "work.more": "Show all work", "work.less": "Show less", "tag.social": "Social Media", "tag.ads": "Outdoor ad · Porta", "visit": "Visit live site ↗" };
+const EN_TAGS = {
+  "tag.egystone": "Social Media · Egy Stone", "work.more": "Browse all work", "work.less": "Hide the archive",
+  "tag.social": "Social Media", "tag.ads": "Outdoor ad · Porta", "visit": "Visit live site ↗",
+  "work.end": "There's more…", "work.endBtn": "Browse all work ↓",
+};
 
 let lang = "en";
 const saved = (() => { try { return localStorage.getItem("lang"); } catch { return null; } })();
 const EN = {}; // filled from the HTML on first load
 const t = (key) => (lang === "ar" ? AR[key] : undefined) ?? EN[key] ?? EN_TAGS[key] ?? key;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function applyLang() {
   document.documentElement.lang = lang;
@@ -165,13 +173,135 @@ function applyLang() {
     if (!(k in EN)) EN[k] = el.textContent;
     el.textContent = lang === "ar" ? (AR[k] ?? EN[k]) : EN[k];
   });
+  renderTrack();
   renderCases();
   renderSites();
   renderVideos();
-  if (typeof applyGridView === "function" && grid.children.length) applyGridView();
   document.querySelectorAll(".item .tag").forEach((el) => (el.textContent = t(el.dataset.k)));
+  moreBtn.textContent = t(archiveOpen ? "work.less" : "work.more");
+  observeReveals();
+  requestAnimationFrame(measureHS);
+}
+
+/* ---------- Moving showreel ---------- */
+function renderReel() {
+  const pick = (arr) => arr.map((w) => `<div class="reel-item" data-src="${w.src}"><img src="${w.src}" alt="" loading="lazy"></div>`).join("");
+  const half = Math.ceil(WORK.length / 2);
+  const a = WORK.slice(0, half), b = WORK.slice(half);
+  /* each row is duplicated so the loop is seamless */
+  document.getElementById("reelA").innerHTML = pick(a) + pick(a);
+  document.getElementById("reelB").innerHTML = pick(b) + pick(b);
+  document.querySelectorAll(".reel-item").forEach((el) => el.addEventListener("click", () => {
+    const list = WORK.map((w) => ({ src: w.src, cap: t("tag." + w.tag) }));
+    openLightbox(list, Math.max(0, WORK.findIndex((w) => w.src === el.dataset.src)));
+  }));
+}
+
+/* ---------- Selected work: horizontal scroll ---------- */
+const hs = document.getElementById("work");
+const hsTrack = document.getElementById("hsTrack");
+const hsBar = document.getElementById("hsBar");
+const featured = WORK.filter((w) => w.featured);
+let hsDist = 0;
+const isDesktopHS = () => innerWidth > 900 && !reduceMotion;
+
+function renderTrack() {
+  hsTrack.innerHTML = featured.map((w, i) => `
+    <figure class="hs-card" data-i="${i}">
+      <span class="num">${String(i + 1).padStart(2, "0")}</span>
+      <div class="frame"><img src="${w.src}" alt="${w.cat === "ads" ? "Outdoor advertising design" : "Social media design"}" loading="lazy"></div>
+      <figcaption class="label"><em>${t("tag." + w.tag)}</em><i>↗</i></figcaption>
+    </figure>`).join("") + `
+    <div class="hs-end"><strong>${t("work.end")}</strong><button class="btn ghost" id="hsMore">${t("work.endBtn")}</button></div>`;
+  hsTrack.querySelectorAll(".hs-card").forEach((c) => c.addEventListener("click", () =>
+    openLightbox(featured.map((w) => ({ src: w.src, cap: t("tag." + w.tag) })), +c.dataset.i)));
+  document.getElementById("hsMore").addEventListener("click", () => { if (!archiveOpen) toggleArchive(); document.getElementById("archive").scrollIntoView({ behavior: "smooth" }); });
+}
+
+function measureHS() {
+  if (!isDesktopHS()) { hs.style.height = ""; hsDist = 0; hsTrack.style.transform = ""; return; }
+  hsDist = Math.max(0, hsTrack.scrollWidth - innerWidth);
+  hs.style.height = `${innerHeight + hsDist}px`;
+}
+
+function updateHS() {
+  const cards = hsTrack.querySelectorAll(".hs-card");
+  let p = 0;
+  if (isDesktopHS()) {
+    const top = hs.getBoundingClientRect().top;
+    p = Math.min(1, Math.max(0, -top / (hsDist || 1)));
+    hsTrack.style.transform = `translate3d(${-p * hsDist}px,0,0)`;
+  } else {
+    const vp = hsTrack.parentElement;
+    p = vp.scrollLeft / Math.max(1, vp.scrollWidth - vp.clientWidth);
+  }
+  hsBar.style.transform = `scaleX(${p})`;
+  /* depth: cards near the centre come forward, the rest tilt away */
+  const mid = innerWidth / 2;
+  cards.forEach((c) => {
+    const r = c.getBoundingClientRect();
+    const d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mid) / mid));
+    const s = 1 - Math.abs(d) * 0.12;
+    c.style.transform = reduceMotion ? "" : `perspective(1200px) rotateY(${d * -14}deg) scale(${s}) translateY(${Math.abs(d) * 24}px)`;
+    c.style.opacity = 1 - Math.abs(d) * 0.35;
+  });
+}
+
+/* phones: the carousel moves on its own until the visitor touches it */
+let autoTimer = null;
+function startAuto() {
+  const vp = hsTrack.parentElement;
+  vp.addEventListener("scroll", () => requestAnimationFrame(updateHS), { passive: true });
+  const stop = () => { clearInterval(autoTimer); autoTimer = null; };
+  vp.addEventListener("touchstart", stop, { passive: true });
+  vp.addEventListener("pointerdown", stop);
+  autoTimer = setInterval(() => {
+    if (isDesktopHS() || reduceMotion) return;
+    const r = vp.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const card = hsTrack.querySelector(".hs-card");
+    const stepW = card ? card.offsetWidth + 22 : 300;
+    const atEnd = vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 10;
+    vp.scrollTo({ left: atEnd ? 0 : vp.scrollLeft + stepW, behavior: "smooth" });
+  }, 2800);
+}
+
+/* ---------- Full archive grid ---------- */
+const grid = document.getElementById("grid");
+const moreBtn = document.getElementById("moreBtn");
+const archiveBody = document.getElementById("archiveBody");
+let lbList = []; let lbIndex = 0;
+let filter = "all";
+let archiveOpen = false;
+
+function renderGrid() {
+  grid.innerHTML = WORK.map((w, i) => `
+    <figure class="item" data-cat="${w.cat}" data-i="${i}">
+      <img src="${w.src}" alt="${w.cat === "ads" ? "Outdoor advertising design" : "Social media design"}" loading="lazy" width="900" height="880">
+      <span class="tag" data-k="tag.${w.tag}">${t("tag." + w.tag)}</span>
+    </figure>`).join("");
+  grid.querySelectorAll(".item").forEach((el) => el.addEventListener("click", () => {
+    const visible = [...grid.querySelectorAll(".item:not(.hide)")];
+    openLightbox(visible.map((v) => ({ src: v.querySelector("img").src, cap: v.querySelector(".tag").textContent })), visible.indexOf(el));
+  }));
+  applyGridView();
+}
+function applyGridView() {
+  grid.querySelectorAll(".item").forEach((it) => it.classList.toggle("hide", !(filter === "all" || it.dataset.cat === filter)));
   observeReveals();
 }
+function toggleArchive() {
+  archiveOpen = !archiveOpen;
+  archiveBody.hidden = !archiveOpen;
+  moreBtn.textContent = t(archiveOpen ? "work.less" : "work.more");
+  if (archiveOpen) observeReveals();
+}
+moreBtn.addEventListener("click", toggleArchive);
+document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+  filter = chip.dataset.filter;
+  applyGridView();
+}));
 
 /* ---------- AI videos ---------- */
 const VIDEOS = [
@@ -197,56 +327,10 @@ function renderVideos() {
       <h3>${v[lang]}</h3>
       <p class="vbrand">${lang === "ar" ? "إيجي ستون" : "Egy Stone"} · AI</p>
     </article>`).join("");
-  /* only one video plays at a time */
   box.querySelectorAll("video").forEach((vid) => vid.addEventListener("play", () => {
     box.querySelectorAll("video").forEach((o) => { if (o !== vid) o.pause(); });
   }));
 }
-
-/* ---------- Work grid ---------- */
-const grid = document.getElementById("grid");
-let lbList = []; let lbIndex = 0;
-
-let showAll = false;
-let filter = "all";
-const moreBtn = document.getElementById("moreBtn");
-
-function renderGrid() {
-  grid.innerHTML = WORK.map((w, i) => `
-    <figure class="item" data-cat="${w.cat}" data-featured="${w.featured ? 1 : ""}" data-i="${i}">
-      <img src="${w.src}" alt="${w.cat === "ads" ? "Outdoor advertising design" : "Social media design"}" loading="lazy" width="900" height="880">
-      <span class="tag" data-k="tag.${w.tag}">${t("tag." + w.tag)}</span>
-    </figure>`).join("");
-  grid.querySelectorAll(".item").forEach((el) => el.addEventListener("click", () => {
-    const visible = [...grid.querySelectorAll(".item:not(.hide)")];
-    openLightbox(visible.map((v) => ({ src: v.querySelector("img").src, cap: v.querySelector(".tag").textContent })), visible.indexOf(el));
-  }));
-  applyGridView();
-}
-
-/* "All" + collapsed = featured only; a category filter always shows that whole category */
-function applyGridView() {
-  grid.querySelectorAll(".item").forEach((it) => {
-    const inCat = filter === "all" || it.dataset.cat === filter;
-    const collapsedOut = filter === "all" && !showAll && !it.dataset.featured;
-    it.classList.toggle("hide", !inCat || collapsedOut);
-  });
-  moreBtn.parentElement.hidden = filter !== "all";
-  moreBtn.textContent = t(showAll ? "work.less" : "work.more");
-  observeReveals();
-}
-
-moreBtn.addEventListener("click", () => {
-  showAll = !showAll;
-  applyGridView();
-  if (!showAll) document.getElementById("work").scrollIntoView({ behavior: "smooth" });
-});
-
-document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
-  document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
-  filter = chip.dataset.filter;
-  applyGridView();
-}));
 
 /* ---------- Brand cases ---------- */
 function renderCases() {
@@ -260,7 +344,7 @@ function renderCases() {
         <div class="swatches">${c.colors.map((col) => `<i style="background:${col}" title="${col}"></i>`).join("")}</div>
       </div>
       <div class="case-gallery">
-        ${c.images.map(([img, cls], ii) => `<div class="g ${cls}" data-c="${ci}" data-i="${ii}"><img src="assets/work/${img}.jpg" alt="${c.name} — brand application" loading="lazy"></div>`).join("")}
+        ${c.images.map(([img, cls], ii) => `<div class="g ${cls}" data-c="${ci}" data-i="${ii}" style="transition-delay:${ii * 70}ms"><img src="assets/work/${img}.jpg" alt="${c.name} — brand application" loading="lazy"></div>`).join("")}
       </div>
     </article>`).join("");
   box.querySelectorAll(".g").forEach((g) => g.addEventListener("click", () => {
@@ -274,9 +358,10 @@ function renderSites() {
   const box = document.getElementById("webList");
   box.innerHTML = SITES.map((s) => `
     <article class="web-card reveal" style="--brand:${s.brand}">
+      ${s.badge ? `<span class="badge">${s.badge[lang]}</span>` : ""}
       <div class="browser">
         <div class="browser-bar"><i></i><i></i><i></i><span class="url">${s.url.replace("https://", "")}</span></div>
-        <a class="screen" href="${s.url}" target="_blank" rel="noopener" data-slug="${s.slug}" data-url="${s.url}" data-cover="${s.cover ? 1 : ""}" aria-label="${s.name}">
+        <a class="screen" href="${s.url}" target="_blank" rel="noopener" data-slug="${s.slug}" data-url="${s.url}" aria-label="${s.name}">
           <div class="ph">${s.logo ? `<img class="ph-logo" src="${s.logo}" alt="${s.name} logo" onerror="this.remove()">` : ""}<span>${s.name}</span></div>
         </a>
       </div>
@@ -292,13 +377,17 @@ function renderSites() {
   box.querySelectorAll(".screen").forEach(loadScreen);
 }
 
-/* Screenshot if present, otherwise a live (scaled) preview of the site */
+/* Screenshot if present, otherwise a live (scaled) preview; both scroll down on hover */
 function loadScreen(screen) {
   const img = new Image();
   img.alt = screen.getAttribute("aria-label") + " website";
-  img.onload = () => { screen.querySelector(".ph")?.remove(); screen.prepend(img); };
+  img.onload = () => {
+    screen.querySelector(".ph")?.remove(); screen.prepend(img);
+    const card = screen.closest(".web-card");
+    card.addEventListener("mouseenter", () => { img.style.transform = `translateY(${-(img.offsetHeight - screen.clientHeight)}px)`; });
+    card.addEventListener("mouseleave", () => { img.style.transform = ""; });
+  };
   img.onerror = () => {
-    if (screen.dataset.cover) return; // keep the branded cover instead of a live preview
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
@@ -308,16 +397,21 @@ function loadScreen(screen) {
       f.setAttribute("aria-hidden", "true");
       screen.appendChild(f);
       scaleFrame(screen);
+      const card = screen.closest(".web-card");
+      card.addEventListener("mouseenter", () => scaleFrame(screen, true));
+      card.addEventListener("mouseleave", () => scaleFrame(screen, false));
     }, { rootMargin: "300px" });
     io.observe(screen);
   };
   img.src = `assets/web/${screen.dataset.slug}.jpg`;
 }
-function scaleFrame(screen) {
+function scaleFrame(screen, down = false) {
   const f = screen.querySelector("iframe");
-  if (f) f.style.transform = `scale(${screen.clientWidth / 1440})`;
+  if (!f) return;
+  const s = screen.clientWidth / 1440;
+  const maxY = 2700 - screen.clientHeight / s;
+  f.style.transform = `scale(${s}) translateY(${down ? -maxY : 0}px)`;
 }
-window.addEventListener("resize", () => document.querySelectorAll(".screen").forEach(scaleFrame));
 
 /* ---------- Lightbox ---------- */
 const lb = document.getElementById("lightbox");
@@ -341,17 +435,91 @@ let touchX = 0;
 lb.addEventListener("touchstart", (e) => (touchX = e.touches[0].clientX), { passive: true });
 lb.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
 
-/* ---------- Reveal on scroll ---------- */
+/* ---------- Reveal on scroll + count-up ---------- */
 const revealIO = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
 }), { threshold: 0.12 });
 function observeReveals() { document.querySelectorAll(".reveal:not(.in), .item:not(.in)").forEach((el) => revealIO.observe(el)); }
 
-/* ---------- Nav ---------- */
+const countIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  countIO.unobserve(e.target);
+  const el = e.target, to = +el.dataset.to, t0 = performance.now(), dur = 1600;
+  const tick = (now) => {
+    const k = Math.min(1, (now - t0) / dur);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  reduceMotion ? (el.textContent = to) : requestAnimationFrame(tick);
+}), { threshold: 0.6 });
+document.querySelectorAll(".count").forEach((el) => countIO.observe(el));
+
+/* glowing border follows the mouse on the achievement cards */
+document.querySelectorAll(".ach").forEach((card) => card.addEventListener("pointermove", (e) => {
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  card.style.setProperty("--my", `${e.clientY - r.top}px`);
+}));
+
+/* ---------- Hero: avatar + floating cards follow the mouse ---------- */
+const avatarWrap = document.getElementById("avatarWrap");
+const floaters = document.querySelectorAll(".fl");
+const glow = document.getElementById("cursorGlow");
+let mx = 0, my = 0, cx = 0, cy = 0;
+addEventListener("pointermove", (e) => {
+  mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5;
+  if (glow) glow.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+}, { passive: true });
+function heroLoop() {
+  cx += (mx - cx) * 0.06; cy += (my - cy) * 0.06;
+  if (!reduceMotion && scrollY < innerHeight * 1.2) {
+    avatarWrap.style.transform = `translate3d(${cx * 24}px,${cy * 16}px,0) rotate(${cx * 6}deg)`;
+    floaters.forEach((f) => {
+      const d = +f.dataset.depth;
+      f.style.translate = `${cx * d * 2}px ${cy * d * 2 - scrollY * Math.abs(d) * 0.02}px`;
+    });
+  }
+  requestAnimationFrame(heroLoop);
+}
+
+/* magnetic buttons */
+document.querySelectorAll(".magnetic").forEach((b) => {
+  b.addEventListener("pointermove", (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px,${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+  });
+  b.addEventListener("pointerleave", () => (b.style.transform = ""));
+});
+
+/* ---------- Scroll: progress bar, nav, showreel speed, active link ---------- */
 const nav = document.querySelector(".nav");
-window.addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
+const progress = document.getElementById("progress");
+const reelRows = document.querySelectorAll(".reel-row");
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const spySections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+let lastY = scrollY, skew = 0;
+
+function onScroll() {
+  const y = scrollY;
+  nav.classList.toggle("scrolled", y > 10);
+  progress.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  /* the strips lean with scroll speed */
+  const v = y - lastY; lastY = y;
+  skew += (Math.max(-12, Math.min(12, v * 0.25)) - skew) * 0.3;
+  document.querySelectorAll(".reel-item").forEach((i) => i.style.setProperty("--skew", `${-skew}deg`));
+  updateHS();
+  let current = null;
+  spySections.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s; });
+  navLinks.forEach((a) => a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id));
+}
+let ticking = false;
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
+/* let the skew relax when scrolling stops */
+setInterval(() => { if (Math.abs(skew) > 0.05) { skew *= 0.7; document.querySelectorAll(".reel-item").forEach((i) => i.style.setProperty("--skew", `${-skew}deg`)); } }, 60);
+addEventListener("resize", () => { measureHS(); updateHS(); document.querySelectorAll(".screen").forEach((s) => scaleFrame(s)); });
+
 document.getElementById("burger").onclick = () => nav.classList.toggle("open");
-document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
+navLinks.forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
 document.getElementById("langBtn").onclick = () => {
   lang = lang === "en" ? "ar" : "en";
   try { localStorage.setItem("lang", lang); } catch {}
@@ -360,6 +528,11 @@ document.getElementById("langBtn").onclick = () => {
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- Init ---------- */
+renderReel();
 renderGrid();
 if (saved === "ar") lang = "ar";
 applyLang();
+startAuto();
+addEventListener("load", () => { measureHS(); updateHS(); });
+measureHS(); updateHS();
+heroLoop();
